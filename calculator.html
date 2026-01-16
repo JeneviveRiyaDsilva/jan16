@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Calculator</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #3b4664;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .calculator {
+    background: #252d44;
+    padding: 25px;
+    border-radius: 18px;
+    width: 320px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+  }
+
+  .display {
+    background: #181f32;
+    color: white;
+    text-align: right;
+    font-size: 2.5rem;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  button {
+    padding: 15px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #eae3dc;
+    color: #333;
+    font-weight: bold;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  .operator {
+    background: #647299;
+    color: white;
+  }
+
+  .equal {
+    grid-column: span 2;
+    background: #d03f2f;
+    color: white;
+  }
+
+  .reset {
+    grid-column: span 2;
+    background: #647299;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+
+  <div class="keys">
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button class="operator" onclick="del()">DEL</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('+')">+</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="append('-')">−</button>
+
+    <button onclick="append('.')">.</button>
+    <button onclick="append('0')">0</button>
+    <button onclick="append('/')">/</button>
+    <button onclick="append('*')">×</button>
+
+    <button class="reset" onclick="resetCalc()">RESET</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let display = document.getElementById("display");
+
+  // Append value
+  function append(value) {
+    if (display.textContent === "0") {
+      display.textContent = value;
+    } else {
+      display.textContent += value;
+    }
+  }
+
+  // Delete last character
+  function del() {
+    display.textContent = display.textContent.slice(0, -1) || "0";
+  }
+
+  // Reset calculator
+  function resetCalc() {
+    display.textContent = "0";
+  }
+
+  // Perform calculation
+  function calculate() {
+    try {
+      display.textContent = eval(display.textContent);
+    } catch {
+      display.textContent = "Error";
+      setTimeout(resetCalc, 1000);
+    }
+  }
+
+  // Keyboard support (extra impression)
+  document.addEventListener("keydown", (e) => {
+    if ("0123456789.+-*/".includes(e.key)) append(e.key);
+    if (e.key === "Enter") calculate();
+    if (e.key === "Backspace") del();
+    if (e.key.toLowerCase() === "r") resetCalc();
+  });
+</script>
+
+</body>
+</html>
